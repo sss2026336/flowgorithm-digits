@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="digits"/>
+        <attribute name="authors" value="HP"/>
+        <attribute name="about" value=""/>
+        <attribute name="saved" value="2026-12-15 08:10:03 "/>
+        <attribute name="created" value="SFA7S09NUFVURVI7MjAyNi0xMi0xNTsiMDc6NDQ6MTEgIjsxOTc0"/>
+        <attribute name="edited" value="SFA7S09NUFVURVI7MjAyNi0xMi0xNTsiMDg6MTA6MDMgIjsxOzIwNzc="/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="num, rest, digit, count, total" type="Integer" array="False" size=""/>
+            <input variable="num"/>
+            <assign variable="rest" expression="num"/>
+            <assign variable="count" expression="0"/>
+            <assign variable="total" expression="0"/>
+            <do expression="rest &gt; 0">
+                <assign variable="digit" expression="rest % 10"/>
+                <assign variable="count" expression="count + 1"/>
+                <assign variable="total" expression="total + digit"/>
+                <assign variable="rest" expression="(rest - digit) / 10"/>
+            </do>
+            <output expression="&quot;&#1062;&#1080;&#1092;&#1088;: &quot; &amp; count &amp; &quot;, &#1089;&#1091;&#1084;&#1084;&#1072;: &quot; &amp; total" newline="True"/>
+        </body>
+    </function>
+</flowgorithm>
