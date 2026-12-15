@@ -4,9 +4,9 @@
         <attribute name="name" value="digits"/>
         <attribute name="authors" value="HP"/>
         <attribute name="about" value=""/>
-        <attribute name="saved" value="2026-12-15 08:10:03 "/>
+        <attribute name="saved" value="2026-12-15 08:19:58 "/>
         <attribute name="created" value="SFA7S09NUFVURVI7MjAyNi0xMi0xNTsiMDc6NDQ6MTEgIjsxOTc0"/>
-        <attribute name="edited" value="SFA7S09NUFVURVI7MjAyNi0xMi0xNTsiMDg6MTA6MDMgIjsxOzIwNzc="/>
+        <attribute name="edited" value="SFA7S09NUFVURVI7MjAyNi0xMi0xNTsiMDg6MTk6NTggIjs0OzIwOTk="/>
     </attributes>
     <function name="Main" type="None" variable="">
         <parameters/>
@@ -22,7 +22,6 @@
                 <assign variable="total" expression="total + digit"/>
                 <assign variable="rest" expression="(rest - digit) / 10"/>
             </do>
-            <output expression="&quot;&#1062;&#1080;&#1092;&#1088;: &quot; &amp; count &amp; &quot;, &#1089;&#1091;&#1084;&#1084;&#1072;: &quot; &amp; total" newline="True"/>
         </body>
     </function>
 </flowgorithm>
