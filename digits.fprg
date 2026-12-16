@@ -4,26 +4,44 @@
         <attribute name="name" value="digits"/>
         <attribute name="authors" value="HP"/>
         <attribute name="about" value=""/>
-        <attribute name="saved" value="2026-12-16 04:00:34 "/>
+        <attribute name="saved" value="2026-12-16 04:02:59 "/>
         <attribute name="created" value="SFA7S09NUFVURVI7MjAyNi0xMi0xNTsiMDc6NDQ6MTEgIjsxOTc0"/>
         <attribute name="edited" value="SFA7S09NUFVURVI7MjAyNi0xMi0xNTsiMDg6MTk6NTggIjs0OzIwOTk="/>
-        <attribute name="edited" value="QWJkdXJhZmlrb3YtU2FyZG9yO1BDLTA1OzIwMjYtMTItMTY7IjA0OjAwOjM0ICI7MTszMzg1"/>
+        <attribute name="edited" value="QWJkdXJhZmlrb3YtU2FyZG9yO1BDLTA1OzIwMjYtMTItMTY7IjA0OjAyOjUzICI7MTtIUDtLT01QVVRFUjsyMDI2LTEyLTE1OyIwNzo0NDoxMSAiO2RpZ2l0czIuZnByZzs2NjUx"/>
+        <attribute name="edited" value="QWJkdXJhZmlrb3YtU2FyZG9yO1BDLTA1OzIwMjYtMTItMTY7IjA0OjAyOjU5ICI7MjszMzk1"/>
     </attributes>
     <function name="Main" type="None" variable="">
         <parameters/>
         <body>
             <declare name="num, rest, digit, count, total" type="Integer" array="False" size=""/>
+            <declare name="rev" type="Integer" array="False" size=""/>
             <input variable="num"/>
             <assign variable="rest" expression="num"/>
             <assign variable="count" expression="0"/>
             <assign variable="total" expression="0"/>
+            <assign variable="rev" expression="0"/>
             <do expression="rest &gt; 0">
                 <assign variable="digit" expression="rest % 10"/>
                 <assign variable="count" expression="count + 1"/>
                 <assign variable="total" expression="total + digit"/>
                 <assign variable="rest" expression="(rest - digit) / 10"/>
+                <assign variable="rev" expression="rev * 10 + digit"/>
             </do>
-            <output expression="&quot;&#1062;&#1080;&#1092;&#1088;: &quot; &amp; count &amp; &quot;, &#1089;&#1091;&#1084;&#1084;&#1072;: &quot; &amp; total" newline="True"/>
+            <if expression="num &lt; 0">
+                <then>
+                    <output expression="&quot;&#1058;&#1086;&#1083;&#1100;&#1082;&#1086; &#1085;&#1077;&#1086;&#1090;&#1088;&#1080;&#1094;&#1072;&#1090;&#1077;&#1083;&#1100;&#1085;&#1099;&#1077; &#1095;&#1080;&#1089;&#1083;&#1072;.&quot;" newline="True"/>
+                </then>
+                <else>
+                    <if expression="rev == num">
+                        <then>
+                            <output expression="&quot;&#1062;&#1080;&#1092;&#1088;: &quot; &amp; count &amp; &quot;, &#1089;&#1091;&#1084;&#1084;&#1072;: &quot; &amp; total &amp; &quot;, &#1085;&#1072;&#1086;&#1073;&#1086;&#1088;&#1086;&#1090;: &quot; &amp; rev &amp; &quot;, &#1087;&#1072;&#1083;&#1080;&#1085;&#1076;&#1088;&#1086;&#1084;&quot;" newline="True"/>
+                        </then>
+                        <else>
+                            <output expression="&quot;&#1062;&#1080;&#1092;&#1088;: &quot; &amp; count &amp; &quot;, &#1089;&#1091;&#1084;&#1084;&#1072;: &quot; &amp; total &amp; &quot;, &#1085;&#1072;&#1086;&#1073;&#1086;&#1088;&#1086;&#1090;: &quot; &amp; rev &amp; &quot;, &#1085;&#1077; &#1087;&#1072;&#1083;&#1080;&#1085;&#1076;&#1088;&#1086;&#1084;&quot;" newline="True"/>
+                        </else>
+                    </if>
+                </else>
+            </if>
         </body>
     </function>
 </flowgorithm>
